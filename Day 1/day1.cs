@@ -1,4 +1,6 @@
-﻿namespace program;
+﻿using System.Net.Http;
+
+namespace program;
 
 static class Program
 {
