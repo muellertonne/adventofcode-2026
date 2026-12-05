@@ -61,11 +61,11 @@ class Program
                 
                 ExecuteOperation(input, button, ref next);
                 
-                if (next <= 9999 && visited.Add(next))
+                if (next < 10000 && visited.Add(next)) 
                     queue.Enqueue(next);
             }
         }
-
+ 
         result = 0;
         foreach (int num in visited)
             result += num;
