@@ -144,7 +144,7 @@ class Program
 
 
         // pos of known lamps
-        Dictionary<int, (int x, int y)> targets = new()
+        Dictionary<int, (int x, int y)> known = new()
         {
             { 1, (47, 30) },
             { 2, (29, 59) },
@@ -163,14 +163,14 @@ class Program
                         swap ? (sx * pos.y, sy * pos.x) : (sx * pos.x, sy * pos.y);
 
                     var t1 = Transform(positions[1]);
-                    int dx = targets[1].x - t1.x;
-                    int dy = targets[1].y - t1.y;
+                    int dx = known[1].x - t1.x;
+                    int dy = known[1].y - t1.y;
 
                     bool ok = true;
                     foreach (int id in new[] { 2, 3 })
                     {
                         var trans = Transform(positions[id]);
-                        if (trans.x + dx != targets[id].x || trans.y + dy != targets[id].y)
+                        if (trans.x + dx != known[id].x || trans.y + dy != known[id].y)
                         {
                             ok = false;
                             break;
