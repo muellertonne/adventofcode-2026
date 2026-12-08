@@ -18,7 +18,7 @@ class Program
             password += GetChar(i, seed);
         
         Console.WriteLine("Part one:\nResult: " + password);
-
+        
 
         start += 100000000000000L;
         password = "";
